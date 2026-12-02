@@ -1,0 +1,70 @@
+/* Lighter invitation cover, flower framing, layered transitions, and timeline. */
+.opening{padding:14px;background:#fffdfb;filter:none;transform:none;transition:opacity .85s ease,visibility .85s ease,transform .85s cubic-bezier(.2,.75,.18,1),filter .85s ease}
+.opening:before,.opening:after{content:none}
+.opening.is-open{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.055);filter:blur(9px)}
+.opening-card{width:min(100%,440px);min-height:0;padding:26px 18px 30px;gap:0;border:0;background:rgba(255,255,255,.78);box-shadow:none;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:cover-arrive 1s cubic-bezier(.16,.76,.2,1) both}
+.opening-card:before,.opening-card:after{content:none}
+.opening-card .eyebrow{margin-bottom:5px}
+.opening-card h1{font-size:clamp(35px,9vw,46px);margin:17px 0 8px}
+.opening-card>p:not(.eyebrow){font-size:16px;line-height:1.55}
+.envelope{width:132px;height:90px;margin-top:13px;animation:envelope-float 3.8s ease-in-out infinite}
+.envelope:after{height:49px}
+.envelope-seal{top:44px;width:32px;height:32px}
+.open-button{margin-top:22px;padding:14px 25px;border-radius:999px;font-size:12px;letter-spacing:.13em;box-shadow:0 8px 20px rgba(75,20,33,.2)}
+.open-button span{display:inline-block;transition:transform .3s}.open-button:hover span{transform:translate(3px,-3px)}
+.cover-floral-corners{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none}
+.cover-floral-corners img{position:absolute;width:clamp(215px,55vw,370px);height:auto;filter:drop-shadow(0 10px 15px rgba(82,27,38,.12));animation:floral-hover 8s ease-in-out infinite alternate}
+.cover-floral-corners img:first-child{left:-61px;top:-51px}
+.cover-floral-corners img:last-child{right:-64px;bottom:-58px;transform:rotate(180deg) scaleX(-1);animation-delay:-4s}
+.opening-card{position:relative;z-index:2}
+.cover-balloons{position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none}
+.balloon{position:absolute;width:34px;height:45px;border-radius:52% 48% 48% 52%;border:1px solid rgba(122,51,67,.24);box-shadow:inset -5px -6px 10px rgba(76,20,33,.11),inset 5px 6px 9px rgba(255,255,255,.5),0 8px 20px rgba(75,20,33,.08);animation:balloon-sway 6s ease-in-out infinite alternate}
+.balloon:before{content:"";position:absolute;width:6px;height:6px;left:50%;bottom:-4px;transform:translateX(-50%) rotate(45deg);background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+.balloon:after{content:"";position:absolute;top:calc(100% + 4px);left:50%;width:1px;height:75px;background:linear-gradient(#9b6870aa,transparent);transform:rotate(5deg);transform-origin:top}
+.balloon-one{left:8%;top:27%;background:radial-gradient(circle at 35% 28%,#fff 0 2%,#f0d9d9 35%,#d7a7af 100%)}
+.balloon-two{right:8%;top:22%;width:29px;height:40px;background:radial-gradient(circle at 35% 28%,#fff 0 2%,#ead0d1 36%,#b96f7f 100%);animation-delay:-1.7s}
+.balloon-three{left:12%;bottom:19%;width:25px;height:36px;background:radial-gradient(circle at 35% 28%,#fff 0 2%,#f6ece9 35%,#c8a182 100%);animation-delay:-3.1s}
+.balloon-four{right:13%;bottom:17%;width:38px;height:51px;background:radial-gradient(circle at 35% 28%,#fff 0 2%,#eddddd 35%,#934356 100%);animation-delay:-.8s}
+.cover-confetti{position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden}
+.cover-confetti i{position:absolute;left:var(--confetti-x);top:-12px;width:var(--confetti-size);height:var(--confetti-size);border-radius:2px;background:var(--confetti-color);opacity:.72;animation:confetti-fall var(--confetti-duration) linear var(--confetti-delay) infinite}
+.cover-confetti i:nth-child(1){--confetti-x:18%;--confetti-size:7px;--confetti-color:#b96f7f;--confetti-duration:9s;--confetti-delay:-2s}
+.cover-confetti i:nth-child(2){--confetti-x:32%;--confetti-size:5px;--confetti-color:#d1ad82;--confetti-duration:11s;--confetti-delay:-7s}
+.cover-confetti i:nth-child(3){--confetti-x:52%;--confetti-size:8px;--confetti-color:#d7a7af;--confetti-duration:10s;--confetti-delay:-4s}
+.cover-confetti i:nth-child(4){--confetti-x:75%;--confetti-size:6px;--confetti-color:#8a4355;--confetti-duration:12s;--confetti-delay:-9s}
+.cover-confetti i:nth-child(5){--confetti-x:91%;--confetti-size:5px;--confetti-color:#cfaa7d;--confetti-duration:10s;--confetti-delay:-5s}
+.cover-confetti i:nth-child(6){--confetti-x:7%;--confetti-size:5px;--confetti-color:#d7a7af;--confetti-duration:13s;--confetti-delay:-10s}
+.cover-confetti i:nth-child(7){--confetti-x:43%;--confetti-size:6px;--confetti-color:#a05264;--confetti-duration:9s;--confetti-delay:-3s}
+.cover-confetti i:nth-child(8){--confetti-x:63%;--confetti-size:7px;--confetti-color:#d1ad82;--confetti-duration:14s;--confetti-delay:-11s}
+.cover-confetti i:nth-child(9){--confetti-x:84%;--confetti-size:5px;--confetti-color:#d7a7af;--confetti-duration:11s;--confetti-delay:-6s}
+.cover-confetti i:nth-child(10){--confetti-x:26%;--confetti-size:4px;--confetti-color:#8a4355;--confetti-duration:12s;--confetti-delay:-8s}
+.petal-field:before,.petal-field:after{content:"";position:absolute;width:clamp(210px,58vw,350px);height:clamp(190px,53vw,320px);background:url('assets/floral-corner-small.png') center/contain no-repeat;opacity:.82;filter:drop-shadow(0 7px 14px rgba(28,5,11,.32));animation:floral-hover 9s ease-in-out infinite alternate}
+.petal-field:before{left:-86px;top:13%}
+.petal-field:after{right:-90px;bottom:5%;transform:rotate(180deg) scaleX(-1);animation-delay:-4s}
+.event-card.is-visible .event-content{opacity:1;transform:none}
+.event-card.engagement.is-visible .event-content{animation:engagement-wipe 1s cubic-bezier(.16,.78,.2,1) both}
+.event-card.wedding.is-visible .event-content{animation:wedding-ripple 1.15s cubic-bezier(.2,.75,.15,1) both}
+.event-card.reception.is-visible .event-content{animation:reception-unfold 1s cubic-bezier(.2,.72,.18,1) both}
+.timeline{position:relative;background:#fffdfb;padding:70px 22px 78px}
+.timeline .section-heading{margin:0 auto 38px}
+.timeline .section-heading h2{font-size:clamp(33px,8vw,43px)}
+.timeline-list{position:relative;list-style:none;width:min(100%,650px);margin:0 auto;padding:0 0 0 7px;text-align:left}
+.timeline-list:before{content:"";position:absolute;top:17px;bottom:42px;left:23px;width:1px;background:linear-gradient(#9a5462,#dbc5b8)}
+.timeline-item{position:relative;display:grid;grid-template-columns:48px 1fr;gap:15px;align-items:start;padding:0 0 28px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-marker{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border:1px solid #9a5462;border-radius:50%;background:#fffdfb;color:#713042;font:13px var(--serif);box-shadow:0 0 0 5px #fffdfb}
+.timeline-item .eyebrow{margin:0 0 4px;color:#8a4355;font-size:10px;letter-spacing:.16em}
+.timeline-item time{display:block;color:#38252a;font:500 15px/1.5 var(--sans)}
+.timeline-item div>p:last-child{margin:3px 0 0;color:#76666a;font-size:13px}
+.timeline-item{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+.timeline.is-visible .timeline-item{opacity:1;transform:translateY(0)}
+.timeline.is-visible .timeline-item:nth-child(2){transition-delay:.15s}.timeline.is-visible .timeline-item:nth-child(3){transition-delay:.3s}
+@keyframes cover-arrive{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes envelope-float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -6px;rotate:1deg}}
+@keyframes floral-hover{0%{translate:0 0;rotate:-1deg}100%{translate:0 -8px;rotate:1deg}}
+@keyframes balloon-sway{0%{translate:0 0;rotate:-4deg}100%{translate:8px -13px;rotate:4deg}}
+@keyframes confetti-fall{0%{translate:0 -10vh;rotate:0;opacity:0}12%{opacity:.72}100%{translate:20px 115vh;rotate:470deg;opacity:0}}
+@keyframes engagement-wipe{from{opacity:0;clip-path:inset(100% 0 0);transform:translateY(18px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+@keyframes wedding-ripple{from{opacity:0;clip-path:circle(0% at 50% 50%);transform:scale(.94)}to{opacity:1;clip-path:circle(150% at 50% 50%);transform:scale(1)}}
+@keyframes reception-unfold{from{opacity:0;clip-path:inset(0 0 100%);transform:translateY(-18px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+@media(max-width:420px){.cover-floral-corners img{width:clamp(200px,61vw,270px)}.cover-floral-corners img:first-child{left:-79px;top:-38px}.cover-floral-corners img:last-child{right:-78px;bottom:-42px}.balloon-one{left:3%}.balloon-two{right:3%}.balloon-three{left:6%}.balloon-four{right:5%}.opening-card{padding:22px 14px 27px}.envelope{width:120px;height:82px}.timeline{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){.opening.is-open{transform:none;filter:none}.balloon,.cover-confetti i,.cover-floral-corners img,.petal-field:before,.petal-field:after{animation:none!important}.event-card.engagement.is-visible .event-content,.event-card.wedding.is-visible .event-content,.event-card.reception.is-visible .event-content{animation:none;opacity:1;clip-path:none;transform:none}.timeline-item{opacity:1;transform:none}}

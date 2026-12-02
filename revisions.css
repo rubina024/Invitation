@@ -1,0 +1,56 @@
+/* Screenshot refinements: balanced cover florals, lifting balloons, and stacked slides. */
+.events{width:100%;max-width:none;margin:0;padding:0;border:0;position:relative}
+.event-card{position:sticky;top:0;width:100%;height:100svh;min-height:100svh;max-height:none;margin:0;padding:30px 22px!important;border-radius:14px 14px 0 0!important;overflow:hidden}
+.event-card:nth-child(1){top:0;z-index:1;width:100%;height:100svh;margin-left:0}
+.event-card:nth-child(2){top:12px;z-index:2;width:calc(100% - 20px);height:calc(100svh - 12px);margin-left:10px}
+.event-card:nth-child(3){top:24px;z-index:3;width:calc(100% - 40px);height:calc(100svh - 24px);margin-left:20px}
+.event-card .petal-field,.hero-petals{display:none!important}
+.opening{background:#fffdfb}
+.cover-floral-corners img{width:clamp(145px,22vw,250px);filter:drop-shadow(0 6px 10px rgba(82,27,38,.1));animation:cover-flower-sway 10s ease-in-out infinite alternate}
+.cover-floral-corners img:first-child{left:-66px;top:-84px;transform:rotate(-8deg)}
+.cover-floral-corners img:nth-child(2){right:-68px;top:-86px;left:auto;transform:scaleX(-1) rotate(-8deg);animation-delay:-3s}
+.cover-floral-corners img:nth-child(3){left:-72px;bottom:-95px;top:auto;transform:scaleY(-1) rotate(8deg);animation-delay:-5s}
+.cover-floral-corners img:nth-child(4){right:-72px;bottom:-95px;left:auto;top:auto;transform:rotate(180deg) scaleX(-1) rotate(-8deg);animation-delay:-7s}
+.opening-card{width:min(100%,430px);padding:25px 18px 29px;background:rgba(255,255,255,.96);backdrop-filter:none;-webkit-backdrop-filter:none}
+.cover-balloons{z-index:1}
+.balloon{width:58px;height:76px;bottom:-95px;top:auto;animation:balloon-lift var(--balloon-duration,14s) linear var(--balloon-delay,0s) infinite;box-shadow:inset -7px -8px 13px rgba(76,20,33,.12),inset 6px 7px 11px rgba(255,255,255,.58),0 10px 24px rgba(75,20,33,.12)}
+.balloon-one{left:4%;--balloon-duration:13s;--balloon-delay:-7s}
+.balloon-two{right:5%;--balloon-duration:16s;--balloon-delay:-12s;width:68px;height:88px}
+.balloon-three{left:18%;--balloon-duration:18s;--balloon-delay:-3s;width:48px;height:64px}
+.balloon-four{right:18%;--balloon-duration:15s;--balloon-delay:-10s;width:55px;height:73px}
+.balloon-five{left:38%;--balloon-duration:17s;--balloon-delay:-5s;width:44px;height:59px;background:radial-gradient(circle at 35% 28%,#fff 0 2%,#f5e7df 35%,#c9a080 100%)}
+.balloon-six{right:37%;--balloon-duration:19s;--balloon-delay:-15s;width:50px;height:67px;background:radial-gradient(circle at 35% 28%,#fff 0 2%,#efdadd 35%,#a65065 100%)}
+.balloon-one,.balloon-two,.balloon-three,.balloon-four{top:auto}
+.balloon-three{bottom:-95px}.balloon-four{bottom:-95px}.balloon-five,.balloon-six{bottom:-95px}
+.event-card.is-visible .event-content{opacity:1;transform:none}
+.event-card.engagement.is-visible .event-content{animation:engagement-wipe 1s cubic-bezier(.16,.78,.2,1) both}
+.event-card.wedding.is-visible .event-content{animation:wedding-ripple 1.15s cubic-bezier(.2,.75,.15,1) both}
+.event-card.reception.is-visible .event-content{animation:reception-unfold 1s cubic-bezier(.2,.72,.18,1) both}
+.timeline{scroll-margin-top:0}
+@keyframes balloon-lift{0%{transform:translate3d(0,0,0) rotate(-8deg);opacity:0}9%{opacity:.92}48%{transform:translate3d(24px,-56vh,0) rotate(7deg);opacity:.95}100%{transform:translate3d(-14px,-120vh,0) rotate(-6deg);opacity:0}}
+@keyframes cover-flower-sway{from{translate:0 0}to{translate:0 7px}}
+@media(max-width:520px){.cover-floral-corners img{width:clamp(128px,37vw,185px)}.cover-floral-corners img:first-child{left:-62px;top:-58px}.cover-floral-corners img:nth-child(2){right:-62px;top:-60px}.cover-floral-corners img:nth-child(3){left:-65px;bottom:-65px}.cover-floral-corners img:nth-child(4){right:-65px;bottom:-65px}.opening-card{width:min(86vw,390px);padding:22px 12px 26px}.balloon{width:48px;height:64px}.balloon-two{width:56px;height:74px}.balloon-three,.balloon-four{width:43px;height:57px}.balloon-five,.balloon-six{width:40px;height:54px}.event-card:nth-child(2){width:calc(100% - 14px);margin-left:7px;top:8px;height:calc(100svh - 8px)}.event-card:nth-child(3){width:calc(100% - 28px);margin-left:14px;top:16px;height:calc(100svh - 16px)}}
+@media(prefers-reduced-motion:reduce){.cover-floral-corners img,.balloon{animation:none!important}}
+.cover-floral-corners img{width:clamp(205px,24vw,330px);filter:drop-shadow(0 8px 12px rgba(82,27,38,.1))}
+.cover-floral-corners img:first-child{left:0;top:0;transform:rotate(-5deg)}
+.cover-floral-corners img:last-child{right:0;bottom:0;left:auto;top:auto;transform:scaleX(-1);animation-delay:-4s}
+.cover-confetti i{top:auto;bottom:-20px;left:var(--confetti-x);width:var(--confetti-size);height:var(--confetti-height);border-radius:2px;background:var(--confetti-color);box-shadow:0 2px 7px rgba(81,24,37,.14);opacity:0;animation:paper-rise var(--confetti-duration) ease-in-out var(--confetti-delay) infinite}
+.cover-confetti i:nth-child(3n){border-radius:50%}
+.cover-confetti i:nth-child(4n){clip-path:polygon(50% 0,100% 100%,0 100%)}
+@keyframes paper-rise{0%{translate:0 0;rotate:0deg;opacity:0}9%{opacity:.78}48%{translate:var(--confetti-drift) -57vh;rotate:180deg;opacity:.8}100%{translate:var(--confetti-drift) -120svh;rotate:var(--confetti-rotation);opacity:0}}
+@media(max-width:520px){.cover-floral-corners img{width:clamp(190px,54vw,250px)}.cover-floral-corners img:first-child{left:-8px;top:-4px}.cover-floral-corners img:last-child{right:-8px;bottom:-4px}}
+@media(prefers-reduced-motion:reduce){.cover-confetti i{animation:none;opacity:.5;bottom:var(--paper-rest,4px)}}
+:root{--heart-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0%200%20100%20100'%3E%3Cpath fill='black' d='M50%2092C42%2084%205%2058%205%2031%205%2013%2027%202%2043%2015%2046%2017%2048%2020%2050%2023%2052%2020%2054%2017%2057%2015%2073%202%2095%2013%2095%2031%2095%2058%2058%2084%2050%2092Z'/%3E%3C/svg%3E")}
+.cover-floral-corners img:last-child{transform:rotate(180deg);animation-delay:-4s}
+.balloon{--heart-size:68px;width:68px;height:150px;bottom:-150px;top:auto;border:0;border-radius:0;background:none!important;box-shadow:none!important}
+.balloon:before,.balloon:after{display:none}
+.balloon-heart{position:absolute;left:50%;top:0;width:var(--heart-size);height:var(--heart-size);transform:translateX(-50%);background:radial-gradient(ellipse at 31% 26%,#ffd2d5 0%,#e64a60 34%,var(--heart-color,#c31d39) 70%,#870b25 100%);-webkit-mask:var(--heart-mask) center/100% 100% no-repeat;mask:var(--heart-mask) center/100% 100% no-repeat;filter:drop-shadow(0 7px 9px rgba(119,12,38,.19))}
+.balloon-string{position:absolute;top:var(--heart-size);left:50%;width:1px;height:62px;background:linear-gradient(#a34c5c99,transparent);transform:rotate(5deg);transform-origin:top}
+.balloon-one{--heart-color:#b5112e;--heart-size:66px;left:4%;right:auto;width:66px;height:148px}
+.balloon-two{--heart-color:#d22a43;--heart-size:78px;right:5%;left:auto;width:78px;height:164px}
+.balloon-three{--heart-color:#a90d2a;--heart-size:54px;left:18%;right:auto;width:54px;height:132px}
+.balloon-four{--heart-color:#c61d39;--heart-size:62px;right:18%;left:auto;width:62px;height:143px}
+.balloon-five{--heart-color:#df344b;--heart-size:50px;left:38%;right:auto;width:50px;height:122px}
+.balloon-six{--heart-color:#a70f2b;--heart-size:58px;right:37%;left:auto;width:58px;height:136px}
+.cover-confetti i.paper-heart{border-radius:0;clip-path:none;-webkit-mask:var(--heart-mask) center/100% 100% no-repeat;mask:var(--heart-mask) center/100% 100% no-repeat}
+@media(max-width:520px){.cover-floral-corners img:last-child{transform:rotate(180deg)}.balloon-one{left:2%}.balloon-two{right:2%}.balloon-three{left:10%}.balloon-four{right:10%}.balloon-five{left:28%}.balloon-six{right:28%}}
